@@ -36,7 +36,7 @@
                      size="default" 
                      :icon="Search"
                      @click="searchBtn(scope.row)"
-                     >详细信息</el-button>
+                     >详情</el-button>
                     <el-button
                      v-if="global.$hasPerm(['sys:store:delete'])"
                      type="danger" 
