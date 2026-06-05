@@ -53,40 +53,40 @@
           </el-table> -->
          
  
-    <vxe-toolbar>
-      <template #buttons>
-        <vxe-button @click="insertEvent()">新增单行</vxe-button>
-
-    
-  
-        <vxe-button @click="removeSelectRowEvent">删除选中</vxe-button>
-        <vxe-button @click="getSelectionEvent">获取选中</vxe-button>
-        <vxe-button @click="getInsertEvent">获取新增</vxe-button>
-        <vxe-button @click="setActiveEditRow">激活第三行</vxe-button>
-        <vxe-button @click="saveEvent">保存</vxe-button>
-      </template>
-    </vxe-toolbar>
-
-    <vxe-table
-      border
-      show-overflow
-      keep-source
-      ref="tableRef"
-      max-height="400"
-      :data="tableData"
-      :edit-config="{trigger: 'click', mode: 'cell', showStatus: true}">
-      <vxe-column type="checkbox" width="60"></vxe-column>
-      <vxe-column field="shelvesId" title="货架编号" width="100" :edit-render="{defaultValue: 18}">
-        <template #edit="{ row }">
-          <vxe-input v-model="row.shelvesId"  type="text"></vxe-input>
+      <vxe-toolbar>
+        <template #buttons>
+          <vxe-button @click="insertEvent()">新增单行</vxe-button>
+        
+        
+        
+          <vxe-button @click="removeSelectRowEvent">删除选中</vxe-button>
+          <vxe-button @click="getSelectionEvent">获取选中</vxe-button>
+          <vxe-button @click="getInsertEvent">获取新增</vxe-button>
+          <vxe-button @click="setActiveEditRow">激活第三行</vxe-button>
+          <vxe-button @click="saveEvent">保存</vxe-button>
         </template>
-      </vxe-column>
-      <vxe-column field="shelvesName" title="货架名称" width="100" :edit-render="{defaultValue: 18}">
-        <template #edit="{ row }">
-          <vxe-input v-model="row.shelvesName"  type="text"></vxe-input>
-        </template>
-      </vxe-column>
-    </vxe-table>
+      </vxe-toolbar>
+
+      <vxe-table
+        border
+        show-overflow
+        keep-source
+        ref="tableRef"
+        max-height="400"
+        :data="tableData"
+        :edit-config="{trigger: 'click', mode: 'cell', showStatus: true}">
+        <vxe-column type="checkbox" width="60"></vxe-column>
+        <vxe-column field="shelvesId" title="货架编号" width="100" :edit-render="{defaultValue: 18}">
+          <template #edit="{ row }">
+            <vxe-input v-model="row.shelvesId"  type="text"></vxe-input>
+          </template>
+        </vxe-column>
+        <vxe-column field="shelvesName" title="货架名称" width="100" :edit-render="{defaultValue: 18}">
+          <template #edit="{ row }">
+            <vxe-input v-model="row.shelvesName"  type="text"></vxe-input>
+          </template>
+        </vxe-column>
+      </vxe-table>
 
          
         </el-row>
@@ -139,6 +139,7 @@ const show = async (type: string, row?: StoreType) => {
     addFormRef.value?.resetFields();
     addModel.type = type;
 };
+
 //选择物资点击事件
 // const addShelves = async () => {
 //   //获取分类
@@ -147,62 +148,7 @@ const show = async (type: string, row?: StoreType) => {
 //   await getSelectList();
 //   drawer.value = true;
 // };
-//const tableRef = ref<VxeTableInstance<StoreType>>()
-/*
-const insertEvent = async () => {
-  console.log(tableList.list)
-    const $table = tableRef.value
-    if ($table) {
-      const record = {}
-      const { row: newRow } = await $table.insert(record)
-      await $table.setEditCell(newRow, 'name')
-    }
-  }
-const loading = ref(false)
-const updateRowStatus = (params: any) => {
-    const $table = tableRef.value
-    if ($table) {
-      return $table.updateStatus(params)
-    }
-  }
-  const hasEditStatus = (row: StoreType) => {
-  const $table = tableRef.value
-  if ($table) {
-    return $table.isEditByRow(row)
-  }
-}
 
-const editRowEvent = (row: StoreType) => {
-  const $table = tableRef.value
-  if ($table) {
-    $table.setEditRow(row)
-  }
-}
-
-const saveRowEvent = (row: StoreType) => {
-  const $table = tableRef.value
-  if ($table) {
-    $table.clearEdit().then(() => {
-      loading.value = true
-      setTimeout(() => {
-        loading.value = false
-        VxeUI.modal.message({ content: '保存成功', status: 'success' })
-      }, 300)
-    })
-  }
-}
-
-const cancelRowEvent = (row: StoreType) => {
-  const $table = tableRef.value
-  if ($table) {
-    $table.clearEdit()
-  }
-}
-*/
-// const tableList = reactive({
-//         shelvesName: '',
-//         shelvesId:null
-//     })
 //暴露出去
 defineExpose({
   show,
@@ -259,9 +205,6 @@ const rules = reactive({
 //注册事件
 const emits = defineEmits(['reFresh'])
 
-//const tableData = ref<ShelvesType[]>([])
-
-//const tableRef = ref<VxeTableInstance<ShelvesType>>()
 //表单提交
 const commit = () => {
 
@@ -276,28 +219,6 @@ const commit = () => {
 
       if(insertRecords && insertRecords.length >0) {
         addModel.shelvesList = insertRecords
-        //addModel.shelvesList = insertRecords;
-        //addModel.infos = addTableData.list as any;
-        //for(let i =0;i<insertRecords.length;i++)
-        //{
-        //  addModel.shelvesList[i] = insertRecords[i];
-        //}
-          
-        //   addFormRef.value?.validate(async (valid) => {
-        //   if (valid) {
-        //     let res = null;
-        //     if (addModel.type == EditType.ADD) {
-        //       res = await addApi(addModel);
-        //     } else {
-        //       res = await editApi(addModel)
-        //     }
-        //     if (res && res.code == 200) {
-        //       ElMessage.success(res.msg);
-        //       emits('reFresh')
-        //       onClose();
-        //     }
-        //   }
-        // });
       }
     }
   addFormRef.value?.validate(async (valid) => {
@@ -367,13 +288,6 @@ const tableData = reactive<AddShelvesType>({
   list:[]
 })
 
-/*
-  { id: 10001, name: 'Test1', nickname: 'T1', role: 'Develop', sex: '0', sex2: ['0'], num1: 40, age: 28, address: 'Shenzhen', date12: '', date13: '' },
-  { id: 10002, name: 'Test2', nickname: 'T2', role: 'Designer', sex: '1', sex2: ['0', '1'], num1: 20, age: 22, address: 'Guangzhou', date12: '', date13: '2020-08-20' },
-  { id: 10003, name: 'Test3', nickname: 'T3', role: 'Test', sex: '0', sex2: ['1'], num1: 200, age: 32, address: 'Shanghai', date12: '2020-09-10', date13: '' },
-  { id: 10004, name: 'Test4', nickname: 'T4', role: 'Designer', sex: '1', sex2: ['1'], num1: 30, age: 23, address: 'Shenzhen', date12: '', date13: '2020-12-04' }
-])
-*/
 
 const sexList = ref([
   { label: '', value: '' },

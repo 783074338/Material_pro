@@ -1,6 +1,6 @@
 <template>
     <el-main>
-        <el-button v-if="global.$hasPerm(['sys:store:add'])"
+        <el-button 
          :icon="Plus"
          type="primary" 
          @click="addBtn"

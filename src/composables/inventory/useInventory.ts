@@ -5,6 +5,7 @@ import useInstance from "@/hooks/useInstance"
 import { ElMessage } from "element-plus"
 import { FuncList } from "@/type/BaseType"
 
+// getList:FuncList
 export default function useInventory(getList:FuncList){
     //弹框属性
     const addRef = ref<{ show: (type: string, row?: InventoryType) => void }>()
@@ -17,6 +18,7 @@ export default function useInventory(getList:FuncList){
     }
 
     return{
-        addBtn
+        addBtn,
+        addRef
     }
 }
